@@ -93,8 +93,19 @@ An equivalent `pacman` call to install the prerequisite packages looks like this
 ```
 sudo pacman -S base-devel imagemagick ffmpeg libpqxx libxml2 libxslt protobuf \
   openssl libyaml nginx certbot certbot-nginx redis postgresql \
-  postgresql-old-upgrade libidn jemalloc yarn nodejs-lts-iron
+  postgresql-old-upgrade libidn jemalloc yarn nodejs-lts-iron corepack
 ```
+
+-----
+
+In order to ensure that the `yarn` package manager is set up correctly, you'll need to use
+[corepack][], a sort of package manager-manager in the `npm` universe. Whenever you first install
+`yarn` and `corepack`, and whenever `yarn` and `npm` themselves are upgraded, you'll also need to
+run `sudo corepack enable` to make sure that the `yarn` executable is set up correctly. Note that
+the `corepack enable` command does need to be run as root, since it will be messing with system
+directories.
+
+[corepack]: https://yarnpkg.com/corepack
 
 -----
 
@@ -208,15 +219,6 @@ Ruby from source) followed by `rbenv global (version)`. `rbenv` will likely comp
 knowing about the version in question, but it will also show a `git pull` command you can use to
 update its version list. (It's probably also worth running `rbenv versions` and `rbenv uninstall
 (old version)` when this happens, too, so you can clean up old stuff.)
-
------
-
-Recent versions of Node.js include "[corepack][]", an alternate way to manage package managers in
-the npm universe. This can create some headaches if you, like me, are unfamiliar with the world of
-Node.js and npm. The one trick i can give you is to run `corepack enable` as root, because it will
-otherwise try to mess with system directories.
-
-[corepack]: https://yarnpkg.com/corepack
 
 -----
 
@@ -364,3 +366,5 @@ here:
   - Added section about configuring nginx and Certbot.
   - Added note about increasing Node's heap size.
   - Struck note about changing the OpenSSL provider for webpack.
+- *2025-11-09*: Updated blurb about `corepack` and moved it directly underneath the system package
+  setup entry.
