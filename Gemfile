@@ -8,6 +8,11 @@ source "https://rubygems.org"
 # This will help ensure the proper Jekyll version is running.
 # Happy Jekylling!
 gem 'jekyll', '~> 4.4'
+
+# one of jekyll's sub-dependencies uses bigdecimal without requiring it, since i guess it used to be
+# standard?
+gem 'bigdecimal', '~> 4.0'
+
 # If you have any plugins, put them here!
 group :jekyll_plugins do
 end
